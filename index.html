@@ -7,14 +7,196 @@
     <meta name="color-scheme" content="only light" />
     <link rel="icon" href="data:," />
     <title>Ekolojik Sürdürülebilirlik</title>
-    <style>html,body{overscroll-behavior:none}html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light only}body{margin:0}#root{height:100dvh}</style>
-    <script type="module" crossorigin src="/deney4/assets/index-DUZmAWNM.js"></script>
+    <style>html,body{overscroll-behavior:none}html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light only}body{margin:0}#root{height:100dvh}.k12-boot{box-sizing:border-box;color:#586073;background:#fbfaf5;flex-direction:column;justify-content:center;align-items:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:17px;display:flex;position:fixed;inset:0}.k12-boot-line{margin:0}.k12-boot-bar{background:linear-gradient(90deg,#0000,#586073,#0000) 0 0/200% 100%;border-radius:2px;width:120px;height:3px;margin-top:14px;animation:1.4s linear infinite k12-boot-bar}@keyframes k12-boot-bar{0%{background-position:100% 0}to{background-position:-100% 0}}@media (prefers-reduced-motion:reduce){.k12-boot-bar{animation:none}}.k12-boot-title,.k12-boot-body,.k12-boot-details,.k12-boot-button{width:100%;max-width:34rem}.k12-boot-title{color:#161c2d;margin:0 0 12px;font-size:22px;line-height:1.25}.k12-boot-body{margin:0 0 12px;line-height:1.5}.k12-boot-details{margin:12px 0 0;font-size:13px;line-height:1.4}.k12-boot-details code{overflow-wrap:anywhere;word-break:break-all;margin-top:4px;display:block}.k12-boot-button{color:#fbfaf5;min-height:48px;font:inherit;cursor:pointer;background:#161c2d;border:0;border-radius:10px;margin-top:8px;padding:0 20px}.k12-boot-button:focus-visible{outline-offset:3px;outline:3px solid #161c2d}</style>
+    <!-- Without scripts the loading screen would never end and would cover the sentence below it. -->
+    <noscript>
+      <style>.k12-boot{display:none}#root noscript .k12-boot-line{box-sizing:border-box;color:#586073;padding:24px;font:17px system-ui,-apple-system,Segoe UI,sans-serif}</style>
+    </noscript>
+    <script type="module" crossorigin src="/deney4/assets/index-yNTl7cSt.js"></script>
     <link rel="modulepreload" crossorigin href="/deney4/assets/rolldown-runtime-XKyaHtl9.js">
-    <link rel="modulepreload" crossorigin href="/deney4/assets/vendor-CUJZd4tG.js">
-    <link rel="modulepreload" crossorigin href="/deney4/assets/kit-RGLuRhN-.js">
-    <link rel="stylesheet" crossorigin href="/deney4/assets/kit-DzHS0AHc.css">
+    <link rel="modulepreload" crossorigin href="/deney4/assets/geometry-tools-iENIWZCW.js">
+    <link rel="modulepreload" crossorigin href="/deney4/assets/vendor-BlFXam2w.js">
+    <link rel="modulepreload" crossorigin href="/deney4/assets/events-file-CRpNdbI7.js">
+    <link rel="modulepreload" crossorigin href="/deney4/assets/kit-Cesr_Mh7.js">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="k12-boot" data-k12-boot="loading" role="status"><p class="k12-boot-line">Deney yükleniyor…</p><div class="k12-boot-bar" aria-hidden="true"></div></div><noscript><p class="k12-boot-line">Deney için tarayıcıda JavaScript açık olmalı.</p></noscript></div>
+    <!-- Before the style sheet: a script waits for the sheets above it, and would miss their failure. -->
+    <script>window.__K12_BOOT_TEXT__={"loading":"Deney yükleniyor…","retry":"Tekrar dene","unsupportedTitle":"Bu tarayıcı deneyi açamıyor","unsupportedBody":"Deney için Chrome 109, Firefox 115 ya da daha yenisi gerekir. Tarayıcını güncelle ya da başka bir tarayıcıyla aç.","support":"Sorun sürerse destek ekibine yaz.","details":"Destek ekibine şu bilgiyi ilet:","failedTitle":"Deney yüklenemedi","failedBody":"İnternet bağlantını kontrol et. Bağlantı gelince yeniden denenir.","noScript":"Deney için tarayıcıda JavaScript açık olmalı."};// The boot script: inlined into the page by entry-html.ts and run by browsers far too old for the
+// rest of the app, so it is ES5 on purpose: var, function and string concatenation only; no let,
+// const, arrow function, template literal or class. Biome would rewrite it into newer syntax, so
+// the rules that do are switched off for this file.
+// biome-ignore-all lint/complexity/useArrowFunction: ES5 on purpose
+// biome-ignore-all lint/complexity/useOptionalChain: ES5 on purpose
+// biome-ignore-all lint/style/useTemplate: ES5 on purpose
+// biome-ignore-all lint/correctness/noUnusedVariables: ES5 has no catch without a binding
+// biome-ignore-all lint/correctness/noInnerDeclarations: ES5 var is function-scoped; the declarations sit in branches on purpose
+;(function () {
+  var texts = window.__K12_BOOT_TEXT__ || {}
+  var state = 'loading'
+
+  function bootElement() {
+    return document.querySelector('[data-k12-boot]')
+  }
+  var boot = bootElement()
+
+  function element(tag, className, text) {
+    var node = document.createElement(tag)
+    if (className) node.className = className
+    if (text !== undefined) node.textContent = text
+    return node
+  }
+
+  function show(kind) {
+    if (state === 'started' || !boot) return
+    if (kind !== 'unsupported' && kind !== 'failed') return
+    var root = document.getElementById('root')
+    if (root && boot.parentNode !== root) {
+      while (root.firstChild) root.removeChild(root.firstChild)
+      root.appendChild(boot)
+    }
+    state = kind
+    boot.setAttribute('data-k12-boot', kind)
+    while (boot.firstChild) boot.removeChild(boot.firstChild)
+    if (kind === 'unsupported') {
+      boot.appendChild(element('h1', 'k12-boot-title', texts.unsupportedTitle))
+      boot.appendChild(element('p', 'k12-boot-body', texts.unsupportedBody))
+      boot.appendChild(element('p', 'k12-boot-body', texts.support))
+      var details = element('p', 'k12-boot-details', texts.details)
+      details.appendChild(element('code', '', navigator.userAgent))
+      boot.appendChild(details)
+    } else {
+      boot.appendChild(element('h1', 'k12-boot-title', texts.failedTitle))
+      boot.appendChild(element('p', 'k12-boot-body', texts.failedBody))
+      var button = element('button', 'k12-boot-button', texts.retry)
+      button.type = 'button'
+      button.setAttribute('data-part', 'boot-retry')
+      button.addEventListener('click', function () {
+        location.reload()
+      })
+      boot.appendChild(button)
+    }
+  }
+
+  // Only what is ours decides: the page runs framed in a host application or a web view, where other
+  // scripts, pictures and styles come and go. Our files are the entry's own /assets/.
+  function isOurs(url) {
+    return typeof url === 'string' && url.indexOf(location.origin + '/assets/') === 0
+  }
+
+  // A script, a style sheet, or the preload of one: the page cannot start without it. A preload of a
+  // model or a font (as="fetch", as="font") is only a head start for a file that is needed later; its
+  // failure is that part's own (the kit's model loading shows its own state), not this screen's.
+  function neededToStart(node) {
+    if (node.tagName === 'SCRIPT') return true
+    var rel = ' ' + String(node.rel || node.getAttribute('rel') || '').toLowerCase() + ' '
+    if (rel.indexOf(' stylesheet ') >= 0 || rel.indexOf(' modulepreload ') >= 0) return true
+    if (rel.indexOf(' preload ') >= 0) {
+      var as = String(node.getAttribute('as') || '').toLowerCase()
+      return as === 'script' || as === 'style'
+    }
+    return false
+  }
+
+  function onError(event) {
+    if (state !== 'loading') return
+    var target = event.target
+    var tag = target && target.tagName
+    if (tag === 'SCRIPT' || tag === 'LINK') {
+      // A file of ours that did not arrive, and that the page needs to start.
+      if (isOurs(target.src || target.href) && neededToStart(target)) show('failed')
+    } else if (!tag && isOurs(event.filename)) {
+      // A script of ours that threw or could not be parsed (an old browser reading newer syntax).
+      show('unsupported')
+    }
+  }
+
+  function onOnline() {
+    if (state === 'failed') location.reload()
+  }
+
+  window.addEventListener('error', onError, true)
+  window.addEventListener('online', onOnline)
+
+  window.__playerBoot = {
+    state: function () {
+      return state
+    },
+    started: function () {
+      state = 'started'
+      window.removeEventListener('error', onError, true)
+      window.removeEventListener('online', onOnline)
+    },
+    show: show,
+  }
+
+  // A published page lists its experiment's models in its data block. They are not preloaded by the head
+  // (on a slow line they would hold back the first frame); once the stage has drawn, they start downloading
+  // as a low-priority preload that the kit's own request for the same file then joins. A model the scene
+  // already asked for is left alone, so no file crosses the network twice. A page without a data block
+  // (the development server, an ordinary build) or without a stage does nothing.
+  function modelPaths() {
+    var found = []
+    try {
+      var models = JSON.parse(document.getElementById('k12-site').textContent).experiment.models
+      for (var name in models) {
+        var path = models[name]
+        if (typeof path === 'string' && path.indexOf('/assets/') === 0) found.push(path)
+      }
+    } catch (error) {}
+    return found
+  }
+  function warmModels(paths) {
+    for (var i = 0; i < paths.length; i++) {
+      if (performance.getEntriesByName(location.origin + paths[i]).length) continue
+      var link = document.createElement('link')
+      link.rel = 'preload'
+      link.setAttribute('as', 'fetch')
+      link.setAttribute('crossorigin', '')
+      link.setAttribute('fetchpriority', 'low')
+      link.href = paths[i]
+      document.head.appendChild(link)
+    }
+  }
+  function afterFirstFrame(then) {
+    function drawn() {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(then)
+      })
+    }
+    if (document.querySelector('canvas')) return drawn()
+    var watch = new MutationObserver(function () {
+      if (!document.querySelector('canvas')) return
+      watch.disconnect()
+      drawn()
+    })
+    watch.observe(document.documentElement, { childList: true, subtree: true })
+  }
+  var later = modelPaths()
+  if (later.length && typeof MutationObserver === 'function') {
+    afterFirstFrame(function () {
+      warmModels(later)
+    })
+  }
+
+  // What the build needs to run (Chrome 98, Firefox 94, Safari 15.4), not the tested floor.
+  var supported =
+    typeof HTMLScriptElement !== 'undefined' &&
+    'noModule' in HTMLScriptElement.prototype &&
+    typeof structuredClone === 'function' &&
+    typeof Object.hasOwn === 'function'
+  if (!supported) {
+    show('unsupported')
+    return
+  }
+  // The offline worker answers an experiment it could not store, with no connection, with this page marked
+  // (tools/sw/logic.ts, UNREACHABLE): the "could not load" screen, which reloads when the line is back.
+  if (document.documentElement.hasAttribute('data-k12-unreachable')) show('failed')
+  if (!(window.CSS && typeof CSS.supports === 'function' && CSS.supports('height', '100dvh'))) {
+    var root = document.getElementById('root')
+    if (root) root.style.height = '100vh'
+  }
+})()
+</script><link rel="stylesheet" crossorigin href="/deney4/assets/kit-Duhb4mHl.css">
   </body>
 </html>
