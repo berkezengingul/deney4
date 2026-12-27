@@ -16,3 +16,12 @@ drop) were made for these lessons in Blender. No third-party model is part of th
 ## Map
 
 The land of the plant map in step 20 comes from Natural Earth (public domain, naturalearthdata.com).
+
+## Chart
+
+The bar chart of CFC emissions in step 6 uses estimates of the AGAGE network, 1978 to 2023: "Global Emissions
+and Abundances of Chemically and Radiatively Important Trace Gases from the AGAGE Network", release of
+2026-08-14, https://zenodo.org/records/21924959, licence CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Data paper: Western et al. 2025,
+https://doi.org/10.5194/essd-17-6557-2025. Changed by us: the values of CFC-11 and CFC-12 are added
+together and shown in thousand tonnes a year.

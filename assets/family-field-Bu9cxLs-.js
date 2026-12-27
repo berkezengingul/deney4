@@ -1,0 +1,1 @@
+function e(e,t){let n=Math.imul(e^2654435769,2246822507)+t*668265263>>>0;return n=Math.imul(n^n>>>15,n|1),n^=n+Math.imul(n^n>>>7,n|61),(n^n>>>14)>>>0}var t=(t,n)=>e(t,n)/4294967296;function n(e,n){return t(e,n)}Object.freeze({limits:Object.freeze({azimuth:[-2.4,2.4],polar:[.12,1.42],zoom:[.6,4]}),floorless:!0});export{n as t};
