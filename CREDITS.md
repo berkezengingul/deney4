@@ -15,7 +15,7 @@ drop) were made for these lessons in Blender. No third-party model is part of th
 
 ## Map
 
-The land of the plant map in step 20 comes from Natural Earth (public domain, naturalearthdata.com).
+The land of the plant map in step 21 comes from Natural Earth (public domain, naturalearthdata.com).
 
 ## Chart
 
